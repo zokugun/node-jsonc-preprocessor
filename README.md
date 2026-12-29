@@ -1,23 +1,34 @@
 [@zokugun/jsonc-preprocessor](https://github.com/zokugun/node-jsonc-preprocessor)
-==========================================================
+=================================================================================
 
-[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![NPM Version](https://img.shields.io/npm/v/@zokugun/jsonc-preprocessor.svg?colorB=green)](https://www.npmjs.com/package/@zokugun/jsonc-preprocessor)
-[![Donation](https://img.shields.io/badge/donate-ko--fi-green)](https://ko-fi.com/daiyam)
-[![Donation](https://img.shields.io/badge/donate-liberapay-green)](https://liberapay.com/daiyam/donate)
-[![Donation](https://img.shields.io/badge/donate-paypal-green)](https://paypal.me/daiyam99)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![NPM Version](https://img.shields.io/npm/v/@zokugun/jsonc-preprocessor?color=brightgreen)](https://www.npmjs.com/package/@zokugun/jsonc-preprocessor)
+[![NodeJS Version](https://img.shields.io/badge/node.js-%3E%3D%2018.20-green)](#requirements)
+[![Modules](https://img.shields.io/badge/modules-ESM%20%7C%20CJS-green)](#requirements)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-f87171?logo=kofi&logoColor=white)](https://ko-fi.com/daiyam)
+[![Liberapay](https://img.shields.io/badge/Liberapay-facc15?logo=liberapay&logoColor=black)](https://liberapay.com/daiyam/donate)
+[![PayPal](https://img.shields.io/badge/PayPal-5277C3?logo=paypal&logoColor=white)](https://paypal.me/daiyam99)
 
-Disable/enable/ignore blocks based on rules found in the JSONC text
+> Disable/enable/ignore blocks based on rules found in the JSONC text
 
-Getting Started
----------------
+Installation
+------------
 
-With [node](http://nodejs.org) previously installed:
+```bash
+npm add @zokugun/jsonc-preprocessor
+```
 
-	npm install @zokugun/jsonc-preprocessor
+Requirements
+------------
+
+- **Node.js**: `v18.20` or higher
+- **Modules**: ECMAScript Modules (`ESM`) or CommonJS (`CJS`)
+
+Quick Start
+-----------
 
 ```typescript
-import {transform} from '@zokugun/jsonc-preprocessor';
+import { transform } from '@zokugun/jsonc-preprocessor';
 
 const TYPES = {
 	version: 'version',
