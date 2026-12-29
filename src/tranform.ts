@@ -1,6 +1,8 @@
+import type { Directive } from './types/directive.js';
+import type { State,  } from './types/state.js';
+
 import { directives } from './directives/index.js';
-import { type Directive } from './types/directive.js';
-import { type State, StateType } from './types/state.js';
+import { StateType, UNCLOSED_STATES } from './types/state.js';
 import { comment } from './utils/comment.js';
 import { condition } from './utils/condition.js';
 import { uncomment } from './utils/uncomment.js';
@@ -10,8 +12,6 @@ const DIRECTIVE_REGEX = /^\s*\/\/\s*#([a-z-]+)\b\s*((\()?.*)$/i;
 export function transform(input: string, types: Record<string, string>, args: Record<string, string>, rootState: boolean): string {
 	const lines = input.split(/\r?\n/);
 	const length = lines.length;
-
-	// console.log(lines)
 
 	const output: string[] = [];
 	const stack: State[] = [{ type: StateType.ROOT, value: rootState, indent: '', rewrite: false }];
@@ -49,7 +49,11 @@ export function transform(input: string, types: Record<string, string>, args: Re
 		}
 	}
 
-	// console.log(output)
+	for(const { type } of stack) {
+		if(UNCLOSED_STATES[type]) {
+			return input;
+		}
+	}
 
 	return output.join('\n');
 }

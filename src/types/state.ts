@@ -1,3 +1,5 @@
+import { asLookup } from '@zokugun/collection-utils';
+
 export enum StateType {
 	ELSE = 'else',
 	ELSE_IF = 'else-if',
@@ -12,3 +14,5 @@ export type State = {
 	type: StateType;
 	value: boolean;
 };
+
+export const UNCLOSED_STATES = asLookup<`${StateType}`>('else', 'else-if', 'if');
